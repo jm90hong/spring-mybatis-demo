@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.my.demo.mapper.UserMapper">
+
+    <select id="findByIdx" resultType="User" parameterType="int">
+        select * from `user` where idx = #{idx}
+    </select>
+
+    <insert id="insertUser" parameterType="User">
+        insert into `user` 
+        (id, pw, nick, address, created_at) 
+        values 
+        (#{id}, #{pw}, #{nick}, #{address}, now())
+    </insert>
+
+    <select id="findUserById" resultType="User" parameterType="String">
+        select * from `user` where id = #{id}
+    </select>
+
+    <select id="findUserByNick" resultType="User" parameterType="String">
+        select * from `user` where nick = #{nick}
+    </select>
+
+    <update id="updateUserAddress" parameterType="User">
+        update `user` set address = #{address} where idx = #{idx}
+    </update>
+
+    <delete id="deleteUser" parameterType="int">
+        delete from `user` where idx = #{idx}
+    </delete>
+
+</mapper>
